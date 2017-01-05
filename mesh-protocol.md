@@ -10,7 +10,7 @@ The basic JSON schema for any message is:
     "timestamp": 32990
 }
 ```
-where `dest` is the destination node, `from` is the node the message came from, `type` is the type of message and `timestamp` the time at which the message is send.
+where `dest` is the destination node, `from` is previous node the message passed through, `type` is the type of message and `timestamp` the time at which the message is send.
 
 # Addresses
 
@@ -40,6 +40,26 @@ After network is synchronized accurately the number of required messages to main
 
 Routing information is shared in form of node synchronization messages. Every node inform its neighbors about all other nodes it is connected directly to and all their respective subconnections. In this way every node has a real time picture of the whole mesh and knows which nodes are connected to the mesh. This information is refreshed every 6 seconds
 
+```json
+{
+  "dest": "...",
+  "from": "...",
+  "type": "...",
+  "timestamp": "...",
+  "subs": [
+    {
+      "nodeId": "...",
+      "subs": [
+        {
+          "nodeId": "...",
+          "subs": []
+        }
+      ]
+    }
+   ]
+}
+```
+Every sub connection has a subs propery containing their sub connections again.
 
 # User packages
 
@@ -47,7 +67,7 @@ User messages can be sent over the network. Two kind of messages are possible.
 
 ## Single addressed messages
 
-These messages are tagged with origin node address (`from`) and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
+These messages are tagged with last node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
 
 ```json
 {
@@ -61,4 +81,4 @@ These messages are tagged with origin node address (`from`) and destination node
 
 ## Broadcast messages
 
-Broadcast are virtually identical to single messages, but their type is set to 8, the destination is equal to the receiving node id and the `from` field holds the last node the message passed through.
+Broadcast are virtually identical to single messages, but their type is set to 8 and the destination is equal to the receiving node id. When forwarding such a message the destination field is changed to the next node the message is send to.
