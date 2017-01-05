@@ -14,11 +14,15 @@ Nodes clocks are synchronized so that all them they share the same clock. So, th
 
 Time in a node is synchronized with its neighbors. When node time is update all its connections but the just adjusted one is marked to be updated. So, mesh time is kept in sync in a few seconds span with a precision of a few milliseconds.
 
-Time sync is started periodically. A random delay is applied to every iteration to avoid time sync collisions, although if happen they are considered and processed accordingly.
+Time sync is started periodically every 10 minutes. A random delay (plus minus 35 %) is added to every iteration to avoid time sync collisions, although if happen they are considered and processed accordingly.
 
 Besides this near periodic synchronization, a time sync is started every time a node connects to an AP.
 
 Before starting a sync request, originating node decides if who (its pair or itself) should adapt its clock. Node with fewer connections and subconnections will adopt a new time to get synchronized. In case of an equal number of connections, the node bahabing as an AP will be the time master.
+
+Sync precision is measured on every synchronization. If a minimum value of 10 ms is not achieved, the same process is repeated until that precision value is achieved. This normally takes 2 to 4 time sync requests to get good precision after first start up. This usually takes less than one second.
+
+After network is synchronized accurately the number of required messages to maintain same precision is 1 or 2.
 
 ## Routing information
 
