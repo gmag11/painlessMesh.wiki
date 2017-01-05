@@ -10,7 +10,7 @@ The basic JSON schema for any message is:
     "timestamp": 32990
 }
 ```
-where `dest` is the destination node, `from` is the node sending the message, `type` is the type of message and `timestamp` the time at which the message is send.
+where `dest` is the destination node, `from` is previous node the message passed through, `type` is the type of message and `timestamp` the time at which the message is send.
 
 # Addresses
 
@@ -47,8 +47,18 @@ User messages can be sent over the network. Two kind of messages are possible.
 
 ## Single addressed messages
 
-This messages are tagged with origin node address and destination node address.
+These messages are tagged with last node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
+
+```json
+{
+    "dest": 887034362,
+    "from": 37418,
+    "type":9,
+    "timestamp": 32990,
+    "msg": "The message I want to send"
+}
+```
 
 ## Broadcast messages
 
-Broadcast nodes are tagged only with origin node address.
+Broadcast are virtually identical to single messages, but their type is set to 8 and the destination is equal to the receiving node id. When forwarding such a message the destination field is changed to the next node the message is send to.
