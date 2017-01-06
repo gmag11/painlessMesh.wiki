@@ -67,7 +67,7 @@ User messages can be sent over the network. Two kind of messages are possible.
 
 ## Single addressed messages
 
-These messages are tagged with the originators node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
+These messages are tagged with the originator's node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
 
 ```json
 {
