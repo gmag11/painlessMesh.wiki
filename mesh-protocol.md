@@ -38,20 +38,20 @@ After network is synchronized accurately the number of required messages to main
 
 ## Routing information
 
-Routing information is shared in form of node synchronization messages. Every node inform its neighbors about all other nodes it is connected directly to and all their respective subconnections. In this way every node has a real time picture of the whole mesh and knows which nodes are connected to the mesh. This information is refreshed every 6 seconds
+Routing information is shared in form of node synchronization messages. Every node inform its neighbors about all other nodes it is connected directly to and all their respective subconnections. In this way every node has a real time picture of the whole mesh and knows which nodes are connected to the mesh. This information is refreshed every 6 seconds. Synchronization consists of a pair of message. First the node sends a `NODE_SYNC_REQUEST` to its neighbors. This message is of type 5 (`"type": 5`). Secondly, the neigbors reply with a `NODE_SYNC_REPLY` (`"type": 6`). Both messages have the following schema:
 
 ```json
 {
-  "dest": "...",
-  "from": "...",
-  "type": "...",
-  "timestamp": "...",
+  "dest": ...,
+  "from": ...,
+  "type": ...,
+  "timestamp": ...,
   "subs": [
     {
-      "nodeId": "...",
+      "nodeId": ...,
       "subs": [
         {
-          "nodeId": "...",
+          "nodeId": ...,
           "subs": []
         }
       ]
@@ -67,7 +67,7 @@ User messages can be sent over the network. Two kind of messages are possible.
 
 ## Single addressed messages
 
-These messages are tagged with last node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
+These messages are tagged with the originators node address and destination node address. The message type is 9 and a string containing the message is added, resulting in a the following JSON schema:
 
 ```json
 {
