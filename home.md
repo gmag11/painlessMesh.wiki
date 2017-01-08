@@ -1,6 +1,6 @@
 # PainlessMesh Technical Documentation
 
-PainlessMesh creates a self organizing and repairing network where all nodes are connected. The network uses a star topology, avoiding any circular paths. Messages between different nodes are sent in JSON format, making them easy to understand and produce. Information on the JSON schema used for the various messages can be found [here](https://gitlab.com/BlackEdder/painlessMesh/wikis/mesh-protocol)
+PainlessMesh creates a self organizing and repairing network where all nodes are connected. The network uses a star topology, avoiding any circular paths. Messages between different nodes are sent in JSON format, making them easy to understand and produce. Information on the JSON schema used for the various messages can be found [here](https://gitlab.com/BlackEdder/painlessMesh/wikis/mesh-protocol).
 
 ## Network layout
 
