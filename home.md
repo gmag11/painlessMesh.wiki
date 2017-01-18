@@ -56,6 +56,10 @@ For broadcast messages, all connections are iterated and the message is sent to 
 
 [Protocol description](https://gitlab.com/BlackEdder/painlessMesh/wikis/mesh-protocol)
 
+# Library API
+
+[API description](https://gitlab.com/BlackEdder/painlessMesh/wikis/api)
+
 
 
 
