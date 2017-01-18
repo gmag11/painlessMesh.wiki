@@ -122,11 +122,11 @@ tripDelay = (63221 - 32990) - (448596056 - 448585896) = 20071 us
 
 Process is repeated the required number of times until calculated offset is less than 10 us. Normally, first sync takes 2 to 4 iterations.
 
-This process is then repeated every 10 minutes ± 35%, to avoid time sync collisions.
+This process is then repeated every 10 minutes &plusmn; 35%, to avoid time sync collisions.
 
 ## Routing information
 
-Routing information is shared in form of node synchronization messages. Every node inform its neighbors about all other nodes it is connected directly to and all their respective subconnections. In this way every node has a real time picture of the whole mesh and knows which nodes are connected to the mesh. This information is refreshed every 6 seconds. Synchronization consists of a pair of message. First the node sends a `NODE_SYNC_REQUEST` to its neighbors. This message is of type 5 (`"type": 5`). Secondly, the neigbors reply with a `NODE_SYNC_REPLY` (`"type": 6`). Both messages have the following schema:
+Routing information is shared in form of node synchronization messages. Every node inform its neighbors about all other nodes it is connected directly to and all their respective subconnections. In this way every node has a real time picture of the whole mesh and knows which nodes are connected to the mesh. This information is [refreshed around](https://gitlab.com/BlackEdder/painlessMesh/blob/master/src/painlessMeshConnection.cpp#L135) [every 3 seconds](https://gitlab.com/BlackEdder/painlessMesh/blob/master/src/painlessMesh.h#L23). Synchronization consists of a pair of message. First the node sends a `NODE_SYNC_REQUEST` to its neighbors. This message is of type 5 (`"type": 5`). Secondly, the neigbors reply with a `NODE_SYNC_REPLY` (`"type": 6`). Both messages have the following schema:
 
 ```json
 {
