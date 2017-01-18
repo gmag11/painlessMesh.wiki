@@ -99,6 +99,8 @@ Time **offset** and **round trip delay** in adopter are calculated like
 
 ``` math
 offset = ((t1 - t0) / 2) + ((t2 - t3) / 2)
+```
+``` math
 tripDelay = (t3 - t0) - (t2 - t1)
 ```
 
@@ -113,12 +115,14 @@ Then calculated values would be
 
 ``` math
 offset    = ((448585896 - 32990) / 2) + ((448596056 - 63221) / 2) = 448542871 us
-tripDelay =    (63221 - 32990) - (448596056 - 448585896)          = 20071 us
+```
+``` math
+tripDelay = (63221 - 32990) - (448596056 - 448585896) = 20071 us
 ```
 
 Process is repeated the required number of times until calculated offset is less than 10 us. Normally, first sync takes 2 to 4 iterations.
 
-This process is then repeated every 10 minutes +- 35%
+This process is then repeated every 10 minutes ± 35%, to avoid time sync collisions.
 
 ## Routing information
 
