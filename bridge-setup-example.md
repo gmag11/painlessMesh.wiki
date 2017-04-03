@@ -1,0 +1,6 @@
+# Bridge Setup Example
+
+Coming soon...
+
+# Little about section
+Example code for setting up painlessMesh <-> MQTT bridge using one ESP8266 and one PC(e.g. Raspberry Pi) using python script on host machine...
