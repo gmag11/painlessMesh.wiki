@@ -9,7 +9,7 @@ The second example is not completed yet(and may be left like that). It is just s
 Coming soon...
 
 
-# Bridge Setup Example 2 *(ESP8266 <-> Wi-Fi)*
+# Bridge Setup Example 2 *(ESP8266 <-> Wi-Fi) with dynamic bridge-node*
 `main.cpp`
 ```
 #include "painlessMesh.h"
