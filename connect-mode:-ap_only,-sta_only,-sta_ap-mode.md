@@ -1,6 +1,7 @@
-WIP: A **Hybrid Node** is a node which is only connected to the mesh as a station. AP interface is free for user. There are some use cases where this can be useful:
+ESP8266 support different operation modes: AP only, STA only and both enabled. `painlessMesh` supports these modes three different modes. The main case were this is useful is for:
 
 - Battery supplied nodes. A node that is running from battery must use deep sleep to extend runtime. It will only be active during a short time every some minutes or hours. They should not expose AP interface to mesh to avoid connection failures.
-- Nodes connected to mesh and external network. It may be desired for some specific node that AP is free to be used on user code for a different task. It could be used to run an embedded web server to allow data extraction from mesh.
-- Nodes in the physical mesh limit. In that case it may be desired not to extend AP coverage to hide it as much as possible.
 
+It could theoretically also be used to have your node be connected to the mesh as AP or STA only, but there are some caveats the user should be aware of:
+
+- ...
