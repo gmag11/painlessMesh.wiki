@@ -6,8 +6,7 @@ The basic JSON schema for any message is:
 {
     "dest": 887034362,
     "from": 37418,
-    "type":6,
-    "timestamp": 32990
+    "type":6
 }
 ```
 where `dest` is the destination node, `from` is previous node the message passed through, `type` is the type of message and `timestamp` the time at which the message is send.
@@ -47,7 +46,6 @@ If it has not to adopt time, then it asks the other party to request time using 
     "dest": 887034362,
     "from": 37418,
     "type":4,
-    "timestamp": 448543984,
     "msg":{
          "type":0
     }
@@ -63,7 +61,6 @@ On the other hand if it has to adopt time it send a time request like this:
     "dest": 887034362,
     "from": 37418,
     "type":4,
-    "timestamp": 32990,
     "msg":{
         "type":1,
         "t0":32990
@@ -80,7 +77,6 @@ The recipient, then fills the response with other 2 timestams, `t1` and `t2`.
     "dest": 37418,
     "from": 887034362,
     "type":4,
-    "timestamp": 448596056,
     "msg":{
         "type":2,
         "t0":32990,
@@ -133,7 +129,6 @@ Routing information is shared in form of node synchronization messages. Every no
   "dest": ...,
   "from": ...,
   "type": ...,
-  "timestamp": ...,
   "subs": [
     {
       "nodeId": ...,
@@ -162,7 +157,6 @@ These messages are tagged with the originator's node address and destination nod
     "dest": 887034362,
     "from": 37418,
     "type":9,
-    "timestamp": 32990,
     "msg": "The message I want to send"
 }
 ```
