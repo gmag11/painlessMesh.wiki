@@ -23,7 +23,8 @@ Every node acts as an accesspoint (AP) for other nodes to connect to and as a cl
 
 Each node which is not already/anymore connected to an AP, scans for AP's from other nodes periodically. It will connect to the AP with the strongest signal, which is not already present in the list of connections or sub-connections, i.e. which is not known yet to the node. By only connecting to unknown APs the mesh avoids the creation of network loops, such that there is a single route between each pair of nodes in the mesh.
 
-![sample](/uploads/eb0fa85b72a506dc2b49d5d7711df6cb/sample.png)
+![painlessMesh](/uploads/22c2b07e9a4a006fa7b936d4a56c141f/painlessMesh.png)
+
 The direction of the arrow represents the direction in which connections are made.
 
 ## Node Sync
