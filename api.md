@@ -98,7 +98,7 @@ returns true if everything works, false if not.  Prints an error message to Seri
 
 Returns mesh topology in JSON format.
 
-### SimpleList<uint32_t> painlessMesh::getNodeList()
+### std::list&lt;uint32_t&gt; painlessMesh::getNodeList()
 
 Get a list of all known nodes. This includes nodes that are both directly and indirectly connected to the current node.
 
@@ -117,3 +117,9 @@ Nodes try to keep a common time base synchronizing to each other using [an SNTP 
 Sends a node a packet to measure network trip delay to that node. Returns true if nodeId is connected to the mesh, false otherwise. After calling this function, user program have to wait to the response in the form of a callback specified by `void painlessMesh::onNodeDelayReceived(nodeDelayCallback_t onDelayReceived)`.
 
 nodeDelayCallback_t is a funtion in the form of `void (uint32_t nodeId, int32_t delay)`.
+
+### painlessMesh::stationManual( String ssid, String password, uint16_t port, uint8_t *remote_ip )
+
+Connects the node to an AP outside the mesh. When specifying a `remote_ip` and `port`, the node opens a TCP connection after establishing the WiFi connection.
+
+Note: The mesh must be at the same channel as the AP.
